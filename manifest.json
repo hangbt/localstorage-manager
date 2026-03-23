@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "LocalStorage JSON Manager",
+  "version": "1.0",
+  "description": "Thêm, xem, nhập và xuất localStorage của trang đang mở dưới dạng JSON.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "images/icon16.png",
+      "48": "images/icon48.png",
+      "128": "images/icon128.png"
+    }
+  },
+  "host_permissions": [
+    "<all_urls>"
+  ]
+}
