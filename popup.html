@@ -1,455 +1,70 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <style>
-    :root {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --success: #059669;
-      --success-bg: #ecfdf5;
-      --success-border: #a7f3d0;
-      --danger: #dc2626;
-      --danger-hover: #b91c1c;
-      --danger-bg: #fef2f2;
-      --danger-border: #fecaca;
-      --info-bg: #f0f9ff;
-      --info-border: #bae6fd;
-      --info-text: #0369a1;
-      --radius: 10px;
-      --radius-sm: 6px;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      width: 420px;
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 13px;
-      line-height: 1.45;
-      color: var(--text);
-      background: var(--bg);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .wrap {
-      padding: 16px;
-    }
-
-    header {
-      margin-bottom: 14px;
-    }
-
-    .title-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .logo {
-      width: 36px;
-      height: 36px;
-      border-radius: var(--radius-sm);
-      background: linear-gradient(135deg, var(--primary) 0%, #7c3aed 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-size: 18px;
-      flex-shrink: 0;
-      box-shadow: var(--shadow);
-    }
-
-    h1 {
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-
-    .subtitle {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-      max-width: 100%;
-    }
-
-    .scope-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      margin-top: 8px;
-      padding: 4px 8px;
-      font-size: 11px;
-      color: var(--info-text);
-      background: var(--info-bg);
-      border: 1px solid var(--info-border);
-      border-radius: 999px;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 4px;
-      padding: 4px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
-    }
-
-    .tab-btn {
-      flex: 1;
-      min-width: 0;
-      padding: 8px 6px;
-      border: none;
-      border-radius: var(--radius-sm);
-      background: transparent;
-      cursor: pointer;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-      transition: color 0.15s, background 0.15s;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .tab-btn:hover {
-      color: var(--text);
-      background: var(--bg);
-    }
-
-    .tab-btn:focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 1px;
-    }
-
-    .tab-btn.active {
-      color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .panel {
-      display: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: var(--shadow);
-    }
-
-    .panel.active {
-      display: block;
-    }
-
-    .field {
-      margin-bottom: 12px;
-    }
-
-    .field:last-of-type {
-      margin-bottom: 0;
-    }
-
-    label {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .hint {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 4px;
-      line-height: 1.4;
-    }
-
-    textarea,
-    input[type="text"] {
-      width: 100%;
-      padding: 9px 10px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      font-family: ui-monospace, "SF Mono", Menlo, Monaco, monospace;
-      font-size: 12px;
-      color: var(--text);
-      background: #fafafa;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-
-    textarea:focus,
-    input[type="text"]:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-      background: var(--surface);
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 160px;
-      max-height: 280px;
-    }
-
-    input[type="text"] {
-      font-size: 13px;
-    }
-
-    .button-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-
-    button.action {
-      flex: 1;
-      min-width: 88px;
-      padding: 9px 14px;
-      border: none;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 600;
-      transition: background 0.15s, transform 0.05s;
-    }
-
-    button.action:active {
-      transform: scale(0.98);
-    }
-
-    button.action:focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 2px;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-success {
-      background: var(--success);
-      color: #fff;
-    }
-
-    .btn-success:hover {
-      background: #047857;
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-    }
-
-    .btn-danger:hover {
-      background: var(--danger-hover);
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      background: var(--bg);
-    }
-
-    .storage-list {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      max-height: 220px;
-      overflow-y: auto;
-      background: #fafafa;
-    }
-
-    .storage-item {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .storage-item:last-child {
-      border-bottom: none;
-    }
-
-    .storage-key {
-      font-weight: 600;
-      font-size: 12px;
-      color: var(--text);
-      word-break: break-all;
-    }
-
-    .storage-value {
-      color: var(--text-muted);
-      font-size: 11px;
-      margin-top: 3px;
-      max-width: 220px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .storage-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .storage-actions button.action {
-      flex: none;
-      min-width: 52px;
-      padding: 5px 8px;
-      font-size: 11px;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 28px 16px;
-      color: var(--text-muted);
-      font-size: 12px;
-    }
-
-    .empty-state strong {
-      display: block;
-      color: var(--text);
-      font-size: 13px;
-      margin-bottom: 4px;
-    }
-
-    #messageSlots [data-slot] {
-      min-height: 0;
-    }
-
-    .toast {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      margin-bottom: 10px;
-      font-size: 12px;
-      line-height: 1.4;
-      animation: toast-in 0.2s ease;
-    }
-
-    @keyframes toast-in {
-      from {
-        opacity: 0;
-        transform: translateY(-4px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .toast .toast-icon {
-      flex-shrink: 0;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    .toast.success {
-      background: var(--success-bg);
-      color: #065f46;
-      border: 1px solid var(--success-border);
-    }
-
-    .toast.success .toast-icon {
-      background: #10b981;
-      color: #fff;
-    }
-
-    .toast.error {
-      background: var(--danger-bg);
-      color: #991b1b;
-      border: 1px solid var(--danger-border);
-    }
-
-    .toast.error .toast-icon {
-      background: var(--danger);
-      color: #fff;
-    }
-
-    .toast.info {
-      background: var(--info-bg);
-      color: var(--info-text);
-      border: 1px solid var(--info-border);
-    }
-
-    .toast.info .toast-icon {
-      background: #0ea5e9;
-      color: #fff;
-    }
-  </style>
+  <link rel="stylesheet" href="popup.css">
 </head>
+
 <body>
   <div class="wrap">
     <header>
-      <div class="title-row">
-        <div class="logo" aria-hidden="true">⌂</div>
-        <div>
-          <h1>LocalStorage Manager</h1>
-          <p class="subtitle">Thêm, xem, nhập và xuất dữ liệu localStorage của trang web đang mở.</p>
+      <div class="header-top">
+        <div class="title-row">
+          <div class="logo" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-database-icon lucide-database">
+              <ellipse cx="12" cy="5" rx="9" ry="3" />
+              <path d="M3 5V19A9 3 0 0 0 21 19V5" />
+              <path d="M3 12A9 3 0 0 0 21 12" />
+            </svg>
+          </div>
+          <div>
+            <h1 data-i18n="appTitle">LocalStorage Manager</h1>
+            <p class="subtitle" data-i18n="appSubtitle">Add, view, import and export localStorage data for the current
+              page.</p>
+          </div>
+        </div>
+        <div class="lang-switch" role="group" data-i18n-aria="langGroupAria">
+          <button type="button" class="lang-btn" id="langVi" data-lang="vi" aria-pressed="false">VI</button>
+          <button type="button" class="lang-btn active" id="langEn" data-lang="en" aria-pressed="true">EN</button>
         </div>
       </div>
-      <div class="scope-badge" title="Thao tác chỉ ảnh hưởng tab và domain hiện tại">● Chỉ áp dụng cho tab đang hoạt động</div>
+      <div class="scope-badge" data-i18n="scopeBadge" data-i18n-title="scopeBadgeTitle">● Only affects the active tab
+      </div>
     </header>
 
-    <div class="tabs" role="tablist" aria-label="Chức năng">
-      <button type="button" class="tab-btn active" data-tab="add" role="tab" aria-selected="true">Thêm / sửa</button>
-      <button type="button" class="tab-btn" data-tab="view" role="tab" aria-selected="false">Danh sách</button>
-      <button type="button" class="tab-btn" data-tab="import" role="tab" aria-selected="false">Nhập JSON</button>
-      <button type="button" class="tab-btn" data-tab="export" role="tab" aria-selected="false">Xuất JSON</button>
+    <div class="tabs" role="tablist" data-i18n-aria="tablistAria">
+      <button type="button" class="tab-btn active" data-tab="add" role="tab" aria-selected="true" data-i18n="tabAdd">Add
+        / edit</button>
+      <button type="button" class="tab-btn" data-tab="view" role="tab" aria-selected="false"
+        data-i18n="tabView">List</button>
+      <button type="button" class="tab-btn" data-tab="import" role="tab" aria-selected="false"
+        data-i18n="tabImport">Import JSON</button>
+      <button type="button" class="tab-btn" data-tab="export" role="tab" aria-selected="false"
+        data-i18n="tabExport">Export JSON</button>
     </div>
 
     <!-- TAB: Add -->
     <div class="panel active" id="add" role="tabpanel">
       <div id="addMessage"></div>
       <div class="field">
-        <label for="keyInput">Tên key</label>
-        <input type="text" id="keyInput" placeholder="ví dụ: userPrefs" autocomplete="off" spellcheck="false">
+        <label for="keyInput" data-i18n="labelKey">Key name</label>
+        <input type="text" id="keyInput" data-i18n-placeholder="placeholderKey" placeholder="e.g. userPrefs"
+          autocomplete="off" spellcheck="false">
       </div>
       <div class="field">
-        <label for="valueInput">Giá trị</label>
-        <textarea id="valueInput" placeholder='Chuỗi thường hoặc JSON hợp lệ, ví dụ: {&quot;theme&quot;:&quot;dark&quot;}'></textarea>
-        <p class="hint">Nếu là JSON hợp lệ, extension sẽ lưu dưới dạng đã chuẩn hóa; ngược lại lưu nguyên chuỗi.</p>
+        <label for="valueInput" data-i18n="labelValue">Value</label>
+        <textarea id="valueInput" data-i18n-placeholder="placeholderValue"
+          placeholder='Plain text or valid JSON, e.g. {&quot;theme&quot;:&quot;dark&quot;}'></textarea>
+        <p class="hint" data-i18n="hintAdd">If the value is valid JSON, it is stored normalized; otherwise the string is
+          saved as entered.</p>
       </div>
       <div class="button-group">
-        <button type="button" class="action btn-primary" id="addBtn">Lưu key</button>
-        <button type="button" class="action btn-secondary" id="clearAddBtn">Xóa form</button>
+        <button type="button" class="action btn-primary" id="addBtn" data-i18n="btnSave">Save key</button>
+        <button type="button" class="action btn-secondary" id="clearAddBtn" data-i18n="btnClearForm">Clear form</button>
       </div>
     </div>
 
@@ -458,12 +73,12 @@
       <div id="viewMessage"></div>
       <div id="storageList" class="storage-list">
         <div class="empty-state">
-          <strong>Chưa có mục nào</strong>
-          <br>localStorage của trang này đang trống hoặc chưa tải.
+          <strong data-i18n="emptyInitialTitle">Nothing here yet</strong>
+          <br><span data-i18n="emptyInitialBody">This page's localStorage is empty or not loaded yet.</span>
         </div>
       </div>
       <div class="button-group" style="margin-top: 12px;">
-        <button type="button" class="action btn-danger" id="clearAllBtn">Xóa toàn bộ</button>
+        <button type="button" class="action btn-danger" id="clearAllBtn" data-i18n="btnClearAll">Clear all</button>
       </div>
     </div>
 
@@ -471,13 +86,13 @@
     <div class="panel" id="import" role="tabpanel">
       <div id="importMessage"></div>
       <div class="field">
-        <label for="jsonInput">Nội dung JSON</label>
-        <textarea id="jsonInput" placeholder='Dán object JSON, ví dụ: {&quot;key1&quot;: &quot;giá trị&quot;, &quot;key2&quot;: 42}'></textarea>
-        <p class="hint">Mỗi thuộc tính cấp một của object sẽ trở thành một cặp key–value trong localStorage.</p>
+        <label for="jsonInput" data-i18n="labelImportJson">Current localStorage data</label>
+        <textarea id="jsonInput" data-i18n-placeholder="placeholderImportLoading" placeholder='Loading…'></textarea>
+        <p class="hint" data-i18n="hintImport">Edit the JSON, then press apply to overwrite the corresponding keys.</p>
       </div>
       <div class="button-group">
-        <button type="button" class="action btn-success" id="importBtn">Nhập vào localStorage</button>
-        <button type="button" class="action btn-secondary" id="clearImportBtn">Xóa ô</button>
+        <button type="button" class="action btn-success" id="importBtn" data-i18n="btnImport">Apply to
+          localStorage</button>
       </div>
     </div>
 
@@ -485,16 +100,17 @@
     <div class="panel" id="export" role="tabpanel">
       <div id="exportMessage"></div>
       <div class="field">
-        <label for="jsonOutput">Bản xuất (chỉ đọc)</label>
-        <textarea id="jsonOutput" readonly placeholder="Bấm &quot;Tải dữ liệu&quot; để hiển thị toàn bộ localStorage dưới dạng JSON."></textarea>
+        <label for="jsonOutput" data-i18n="labelExport">Export (read-only)</label>
+        <textarea id="jsonOutput" disabled data-i18n-placeholder="placeholderExport"
+          placeholder="Open this tab to load JSON from localStorage."></textarea>
       </div>
       <div class="button-group">
-        <button type="button" class="action btn-primary" id="loadBtn">Tải dữ liệu</button>
-        <button type="button" class="action btn-secondary" id="copyBtn">Sao chép</button>
+        <button type="button" class="action btn-primary" id="copyBtn" data-i18n="btnCopy">Copy</button>
       </div>
     </div>
   </div>
 
-  <script src="popup.js"></script>
+  <script type="module" src="popup.js"></script>
 </body>
+
 </html>
