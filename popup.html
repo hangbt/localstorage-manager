@@ -1,116 +1,201 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="popup.css">
-</head>
-
-<body>
-  <div class="wrap">
-    <header>
-      <div class="header-top">
-        <div class="title-row">
-          <div class="logo" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-              class="lucide lucide-database-icon lucide-database">
-              <ellipse cx="12" cy="5" rx="9" ry="3" />
-              <path d="M3 5V19A9 3 0 0 0 21 19V5" />
-              <path d="M3 12A9 3 0 0 0 21 12" />
-            </svg>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="header-top">
+          <div class="title-row">
+            <div class="logo" aria-hidden="true"></div>
+            <div>
+              <h1 data-i18n="appTitle">Storage Manager</h1>
+              <p class="subtitle" data-i18n="appSubtitle">
+                Add, view, import and export localStorage data for the current page.
+              </p>
+            </div>
           </div>
-          <div>
-            <h1 data-i18n="appTitle">LocalStorage Manager</h1>
-            <p class="subtitle" data-i18n="appSubtitle">Add, view, import and export localStorage data for the current
-              page.</p>
+          <div class="lang-switch" role="group" data-i18n-aria="langGroupAria">
+            <button type="button" class="lang-btn" id="langVi" data-lang="vi" aria-pressed="false">
+              VI
+            </button>
+            <button
+              type="button"
+              class="lang-btn active"
+              id="langEn"
+              data-lang="en"
+              aria-pressed="true"
+            >
+              EN
+            </button>
           </div>
         </div>
-        <div class="lang-switch" role="group" data-i18n-aria="langGroupAria">
-          <button type="button" class="lang-btn" id="langVi" data-lang="vi" aria-pressed="false">VI</button>
-          <button type="button" class="lang-btn active" id="langEn" data-lang="en" aria-pressed="true">EN</button>
+        <div class="scope-badge" data-i18n="scopeBadge" data-i18n-title="scopeBadgeTitle">
+          ● Only affects the active tab
+        </div>
+        <div class="storage-selector" role="radiogroup" data-i18n-aria="storageGroupAria">
+          <label class="storage-radio-label">
+            <input type="radio" name="storageType" value="localStorage" checked />
+            <span data-i18n="storageLocal">Local storage</span>
+          </label>
+          <label class="storage-radio-label">
+            <input type="radio" name="storageType" value="sessionStorage" />
+            <span data-i18n="storageSession">Session storage</span>
+          </label>
+          <label class="storage-radio-label">
+            <input type="radio" name="storageType" value="cookie" />
+            <span data-i18n="storageCookie">Cookies</span>
+          </label>
+        </div>
+      </header>
+
+      <div class="tabs" role="tablist" data-i18n-aria="tablistAria">
+        <button
+          type="button"
+          class="tab-btn active"
+          data-tab="import"
+          role="tab"
+          aria-selected="true"
+          data-i18n="tabImport"
+        >
+          Import JSON
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          data-tab="export"
+          role="tab"
+          aria-selected="false"
+          data-i18n="tabExport"
+        >
+          Export JSON
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          data-tab="view"
+          role="tab"
+          aria-selected="false"
+          data-i18n="tabView"
+        >
+          List
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          data-tab="add"
+          role="tab"
+          aria-selected="false"
+          data-i18n="tabAdd"
+        >
+          Add / edit
+        </button>
+      </div>
+
+      <!-- TAB: Import -->
+      <div class="panel active" id="import" role="tabpanel">
+        <div id="importMessage"></div>
+        <div class="field">
+          <label for="jsonInput" data-i18n="labelImportJson">Current localStorage data</label>
+          <textarea
+            id="jsonInput"
+            data-i18n-placeholder="placeholderImportLoading"
+            placeholder="Loading…"
+          ></textarea>
+          <p class="hint" data-i18n="hintImport">
+            Edit the JSON, then press apply to overwrite the corresponding keys.
+          </p>
+        </div>
+        <div class="button-group">
+          <button type="button" class="action btn-success" id="importBtn" data-i18n="btnImport">
+            Apply to localStorage
+          </button>
         </div>
       </div>
-      <div class="scope-badge" data-i18n="scopeBadge" data-i18n-title="scopeBadgeTitle">● Only affects the active tab
-      </div>
-    </header>
 
-    <div class="tabs" role="tablist" data-i18n-aria="tablistAria">
-      <button type="button" class="tab-btn active" data-tab="add" role="tab" aria-selected="true" data-i18n="tabAdd">Add
-        / edit</button>
-      <button type="button" class="tab-btn" data-tab="view" role="tab" aria-selected="false"
-        data-i18n="tabView">List</button>
-      <button type="button" class="tab-btn" data-tab="import" role="tab" aria-selected="false"
-        data-i18n="tabImport">Import JSON</button>
-      <button type="button" class="tab-btn" data-tab="export" role="tab" aria-selected="false"
-        data-i18n="tabExport">Export JSON</button>
-    </div>
-
-    <!-- TAB: Add -->
-    <div class="panel active" id="add" role="tabpanel">
-      <div id="addMessage"></div>
-      <div class="field">
-        <label for="keyInput" data-i18n="labelKey">Key name</label>
-        <input type="text" id="keyInput" data-i18n-placeholder="placeholderKey" placeholder="e.g. userPrefs"
-          autocomplete="off" spellcheck="false">
-      </div>
-      <div class="field">
-        <label for="valueInput" data-i18n="labelValue">Value</label>
-        <textarea id="valueInput" data-i18n-placeholder="placeholderValue"
-          placeholder='Plain text or valid JSON, e.g. {&quot;theme&quot;:&quot;dark&quot;}'></textarea>
-        <p class="hint" data-i18n="hintAdd">If the value is valid JSON, it is stored normalized; otherwise the string is
-          saved as entered.</p>
-      </div>
-      <div class="button-group">
-        <button type="button" class="action btn-primary" id="addBtn" data-i18n="btnSave">Save key</button>
-        <button type="button" class="action btn-secondary" id="clearAddBtn" data-i18n="btnClearForm">Clear form</button>
-      </div>
-    </div>
-
-    <!-- TAB: View -->
-    <div class="panel" id="view" role="tabpanel">
-      <div id="viewMessage"></div>
-      <div id="storageList" class="storage-list">
-        <div class="empty-state">
-          <strong data-i18n="emptyInitialTitle">Nothing here yet</strong>
-          <br><span data-i18n="emptyInitialBody">This page's localStorage is empty or not loaded yet.</span>
+      <!-- TAB: Export -->
+      <div class="panel" id="export" role="tabpanel">
+        <div id="exportMessage"></div>
+        <div class="field">
+          <label for="jsonOutput" data-i18n="labelExport">Export (read-only)</label>
+          <textarea
+            id="jsonOutput"
+            disabled
+            data-i18n-placeholder="placeholderExport"
+            placeholder="Open this tab to load JSON from localStorage."
+          ></textarea>
+        </div>
+        <div class="button-group">
+          <button type="button" class="action btn-primary" id="copyBtn" data-i18n="btnCopy">
+            Copy
+          </button>
         </div>
       </div>
-      <div class="button-group" style="margin-top: 12px;">
-        <button type="button" class="action btn-danger" id="clearAllBtn" data-i18n="btnClearAll">Clear all</button>
+
+      <!-- TAB: View -->
+      <div class="panel" id="view" role="tabpanel">
+        <div id="viewMessage"></div>
+        <div id="storageList" class="storage-list">
+          <div class="empty-state">
+            <strong data-i18n="emptyInitialTitle">Nothing here yet</strong>
+            <br /><span data-i18n="emptyInitialBody"
+              >This page's localStorage is empty or not loaded yet.</span
+            >
+          </div>
+        </div>
+        <div class="button-group" style="margin-top: 12px">
+          <button type="button" class="action btn-danger" id="clearAllBtn" data-i18n="btnClearAll">
+            Clear all
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB: Add -->
+      <div class="panel" id="add" role="tabpanel">
+        <div id="addMessage"></div>
+        <div class="field">
+          <label for="keyInput" data-i18n="labelKey">Key name</label>
+          <input
+            type="text"
+            id="keyInput"
+            data-i18n-placeholder="placeholderKey"
+            placeholder="e.g. userPrefs"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+        <div class="field">
+          <label for="valueInput" data-i18n="labelValue">Value</label>
+          <textarea
+            id="valueInput"
+            data-i18n-placeholder="placeholderValue"
+            placeholder='Plain text or valid JSON, e.g. {"theme":"dark"}'
+          ></textarea>
+          <p class="hint" data-i18n="hintAdd">
+            If the value is valid JSON, it is stored normalized; otherwise the string is saved as
+            entered.
+          </p>
+        </div>
+        <div class="button-group">
+          <button type="button" class="action btn-primary" id="addBtn" data-i18n="btnSave">
+            Save key
+          </button>
+          <button
+            type="button"
+            class="action btn-secondary"
+            id="clearAddBtn"
+            data-i18n="btnClearForm"
+          >
+            Clear form
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- TAB: Import -->
-    <div class="panel" id="import" role="tabpanel">
-      <div id="importMessage"></div>
-      <div class="field">
-        <label for="jsonInput" data-i18n="labelImportJson">Current localStorage data</label>
-        <textarea id="jsonInput" data-i18n-placeholder="placeholderImportLoading" placeholder='Loading…'></textarea>
-        <p class="hint" data-i18n="hintImport">Edit the JSON, then press apply to overwrite the corresponding keys.</p>
-      </div>
-      <div class="button-group">
-        <button type="button" class="action btn-success" id="importBtn" data-i18n="btnImport">Apply to
-          localStorage</button>
-      </div>
-    </div>
-
-    <!-- TAB: Export -->
-    <div class="panel" id="export" role="tabpanel">
-      <div id="exportMessage"></div>
-      <div class="field">
-        <label for="jsonOutput" data-i18n="labelExport">Export (read-only)</label>
-        <textarea id="jsonOutput" disabled data-i18n-placeholder="placeholderExport"
-          placeholder="Open this tab to load JSON from localStorage."></textarea>
-      </div>
-      <div class="button-group">
-        <button type="button" class="action btn-primary" id="copyBtn" data-i18n="btnCopy">Copy</button>
-      </div>
-    </div>
-  </div>
-
-  <script type="module" src="popup.js"></script>
-</body>
-
+    <script type="module" src="/src/popup.ts"></script>
+  </body>
 </html>
