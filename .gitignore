@@ -3,3 +3,35 @@
 
 dist
 node_modules
+
+# OS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Env files
+.env
+.env.*
+!.env.example
+
+# Tooling caches
+.eslintcache
+.prettiercache
+*.tsbuildinfo
+.vite
+node_modules/.vite
+
+# Coverage / reports
+coverage
+*.lcov
+
+# Editor
+.vscode
